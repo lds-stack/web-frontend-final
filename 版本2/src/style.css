@@ -1,0 +1,98 @@
+/* ================================================================
+   全局样式 — 主题定义 + 基础重置 + 全局动画
+   ================================================================
+   设计思路：
+     - 使用 CSS 自定义属性（:root 中的 --xxx 变量）管理设计令牌
+     - 所有组件通过 var(--xxx) 引用，保证主题一致性
+     - 修改 :root 中的值即可一键换肤
+   ================================================================ */
+
+/* --- 基础重置 --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;   /* 让 padding 和 border 包含在元素宽高内 */
+}
+
+/* --- 设计令牌 / 设计变量（Design Tokens） --- */
+:root {
+  /* 品牌色 — 杭电红为主色，琥珀色为辅助色 */
+  --primary: #C41230;           /* 主色：杭电标志红色 */
+  --primary-light: #D4465A;     /* 主色浅色变体（hover/高亮） */
+  --primary-dark: #9E0E25;      /* 主色深色变体（按钮背景） */
+  --secondary: #F5A623;         /* 辅助色：暖金色 */
+  --accent: #8B1A2B;            /* 强调色：深红色 */
+
+  /* 背景色系 — 深色主题 */
+  --bg: #0f172a;                /* 最底层背景（页面底色） */
+  --bg-card: #1e293b;           /* 卡片/面板背景色 */
+  --bg-sidebar: #1a1f35;        /* 侧边栏背景色 */
+
+  /* 文字色系 */
+  --text: #e2e8f0;              /* 主文字色（浅色） */
+  --text-muted: #94a3b8;        /* 辅助/次要文字 */
+
+  /* 边框与分隔线 */
+  --border: #334155;            /* 卡片/输入框边框 */
+
+  /* 状态色 */
+  --success: #22c55e;           /* 成功/正向变化（绿色） */
+  --danger: #ef4444;            /* 失败/负向变化（红色） */
+
+  /* 尺寸与效果 */
+  --radius: 12px;               /* 卡片圆角统一值 */
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);    /* 卡片阴影 */
+  --transition: 0.3s ease;      /* 全局过渡动画时长 */
+}
+
+/* --- 全局基础样式 --- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--primary-light);
+  text-decoration: none;
+}
+
+/* --- 滚动条美化（Webkit 浏览器） --- */
+::-webkit-scrollbar {
+  width: 6px;                   /* 窄滚动条 */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);        /* 轨道背景与页面一致 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);    /* 滑块使用边框色 */
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* --- 全局路由过渡动画 --- */
+/* Vue 的 <transition> 组件会添加这些 class：
+   .fade-enter-active   → 进入动画生效期间
+   .fade-leave-active   → 离开动画生效期间
+   .fade-enter-from     → 进入前状态（起始）
+   .fade-leave-to       → 离开后状态（结束） */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;                   /* 进入前/离开后完全透明 */
+}

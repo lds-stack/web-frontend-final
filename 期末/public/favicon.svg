@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="20" fill="#C41230"/>
+  <text x="50" y="62" font-size="36" font-family="serif" font-weight="bold" fill="white" text-anchor="middle">杭</text>
+  <text x="50" y="88" font-size="14" font-family="Arial" font-weight="bold" fill="rgba(255,255,255,0.8)" text-anchor="middle">HDU</text>
+</svg>
